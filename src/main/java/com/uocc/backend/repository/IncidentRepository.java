@@ -17,4 +17,10 @@ public interface IncidentRepository extends JpaRepository<Incident, Long>, JpaSp
     
     @Query("SELECT i.severity as severity, COUNT(i) as count FROM Incident i GROUP BY i.severity")
     java.util.List<Object[]> countBySeverity();
+
+    java.util.List<Incident> findByReportedAtBetween(java.time.LocalDateTime from, java.time.LocalDateTime to);
+
+    java.util.List<Incident> findByResolvedAtIsNotNullAndResolvedAtBetween(java.time.LocalDateTime from, java.time.LocalDateTime to);
+
+    long countByReportedAtAfter(java.time.LocalDateTime from);
 }

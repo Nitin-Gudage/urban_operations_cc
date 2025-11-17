@@ -4,6 +4,8 @@ import com.uocc.backend.dto.response.CountResponse;
 import com.uocc.backend.dto.response.DashboardStatsResponse;
 import com.uocc.backend.dto.response.IncidentSeverityCount;
 import com.uocc.backend.dto.response.IncidentTypeCount;
+import com.uocc.backend.dto.response.ResponseTimeByDay;
+import com.uocc.backend.dto.response.TimeSeriesPoint;
 import com.uocc.backend.service.StatsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -59,5 +61,23 @@ public class StatsController {
     @Operation(summary = "Get incidents grouped by severity")
     public ResponseEntity<List<IncidentSeverityCount>> getIncidentsBySeverity() {
         return ResponseEntity.ok(statsService.getIncidentsBySeverity());
+    }
+
+    @GetMapping("/analytics/incident-volume-24h")
+    @Operation(summary = "Get incident volume for the last 24 hours")
+    public ResponseEntity<List<TimeSeriesPoint>> getIncidentVolume24h() {
+        return ResponseEntity.ok(statsService.getIncidentVolumeLast24Hours());
+    }
+
+    @GetMapping("/analytics/sensor-alerts-24h")
+    @Operation(summary = "Get sensor alerts volume for the last 24 hours")
+    public ResponseEntity<List<TimeSeriesPoint>> getSensorAlerts24h() {
+        return ResponseEntity.ok(statsService.getSensorAlertsLast24Hours());
+    }
+
+    @GetMapping("/analytics/response-time-by-day")
+    @Operation(summary = "Get average response time by day over the last 7 days")
+    public ResponseEntity<List<ResponseTimeByDay>> getResponseTimeByDay() {
+        return ResponseEntity.ok(statsService.getResponseTimeByDayLast7Days());
     }
 }

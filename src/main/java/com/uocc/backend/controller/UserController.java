@@ -30,6 +30,13 @@ public class UserController {
         return ResponseEntity.ok(authService.getCurrentUser());
     }
 
+    @PatchMapping("/me")
+    @Operation(summary = "Update current authenticated user profile")
+    public ResponseEntity<UserResponse> updateMe(@Valid @RequestBody UserUpdateRequest request) {
+        UserResponse current = authService.getCurrentUser();
+        return ResponseEntity.ok(userService.updateUser(current.getId(), request));
+    }
+
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "List users with pagination")

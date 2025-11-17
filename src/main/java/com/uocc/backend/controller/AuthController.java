@@ -1,9 +1,9 @@
 package com.uocc.backend.controller;
 
+import com.uocc.backend.dto.request.ChangePasswordRequest;
 import com.uocc.backend.dto.request.LoginRequest;
 import com.uocc.backend.dto.request.RegisterRequest;
 import com.uocc.backend.dto.response.AuthResponse;
-import com.uocc.backend.dto.response.UserResponse;
 import com.uocc.backend.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -33,6 +33,13 @@ public class AuthController {
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         AuthResponse response = authService.login(request);
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/change-password")
+    @Operation(summary = "Change current user password")
+    public ResponseEntity<Void> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+        authService.changePassword(request);
+        return ResponseEntity.ok().build();
     }
 
 }

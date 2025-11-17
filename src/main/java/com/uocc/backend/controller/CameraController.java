@@ -65,6 +65,6 @@ public class CameraController {
     @Operation(summary = "Delete a camera (Admin only)")
     public ResponseEntity<Void> deleteCamera(@PathVariable Long id) {
         cameraService.deleteCamera(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok().build();
     }
 }

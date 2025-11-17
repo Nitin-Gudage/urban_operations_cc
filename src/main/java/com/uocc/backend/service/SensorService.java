@@ -35,6 +35,7 @@ public class SensorService {
                 .type(request.getType())
                 .status(request.getStatus())
                 .location(request.getLocation())
+                .lastReading(request.getLastReading())
                 .build();
 
         sensor = sensorRepository.save(sensor);

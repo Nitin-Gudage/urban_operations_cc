@@ -26,4 +26,6 @@ public class SensorCreateRequest {
     private String status;
 
     private JsonNode location;
+
+    private JsonNode lastReading;
 }

@@ -27,10 +27,12 @@ public class IncidentService {
 
     @Transactional
     public IncidentResponse createIncident(IncidentCreateRequest request) {
+        String status = request.getStatus() != null ? request.getStatus() : "active";
+
         Incident incident = Incident.builder()
                 .title(request.getTitle())
                 .description(request.getDescription())
-                .status("active")
+                .status(status)
                 .severity(request.getSeverity())
                 .type(request.getType())
                 .location(request.getLocation())

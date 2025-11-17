@@ -29,6 +29,9 @@ public class IncidentCreateRequest {
     @NotBlank(message = "Type is required")
     private String type;
 
+    @Pattern(regexp = "^(active|investigating|resolved|closed)$", message = "Status must be active, investigating, resolved, or closed")
+    private String status;
+
     private JsonNode location;
     
     private String assignedTo;

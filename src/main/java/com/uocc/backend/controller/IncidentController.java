@@ -68,6 +68,6 @@ public class IncidentController {
     @Operation(summary = "Delete an incident (Admin only)")
     public ResponseEntity<Void> deleteIncident(@PathVariable Long id) {
         incidentService.deleteIncident(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok().build();
     }
 }

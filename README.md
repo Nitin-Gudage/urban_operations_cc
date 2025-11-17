@@ -381,4 +381,3 @@ Proprietary - Urban Operations Command Center
 ## Contact
 
 For questions or support, contact the development team.
-# urban_operations_cc

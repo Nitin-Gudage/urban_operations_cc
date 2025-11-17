@@ -92,6 +92,7 @@ public class CameraService {
                 .streamUrl(camera.getStreamUrl())
                 .lastSnapshot(camera.getLastSnapshot())
                 .recordingEnabled(camera.getRecordingEnabled())
+                .lastUpdated(camera.getUpdatedAt())
                 .build();
     }
 }

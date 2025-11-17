@@ -1,16 +1,19 @@
 package com.uocc.backend.service;
 
+import com.uocc.backend.dto.request.ChangePasswordRequest;
 import com.uocc.backend.dto.request.LoginRequest;
 import com.uocc.backend.dto.request.RegisterRequest;
 import com.uocc.backend.dto.response.AuthResponse;
 import com.uocc.backend.dto.response.UserResponse;
 import com.uocc.backend.entity.User;
 import com.uocc.backend.exception.DuplicateResourceException;
+import com.uocc.backend.exception.ResourceNotFoundException;
 import com.uocc.backend.repository.UserRepository;
 import com.uocc.backend.security.CustomUserDetails;
 import com.uocc.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -56,7 +59,7 @@ public class AuthService {
         );
 
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         String token = jwtService.generateToken(new CustomUserDetails(user), user.getRole());
 
@@ -70,6 +73,22 @@ public class AuthService {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         return mapToUserResponse(userDetails.getUser());
+    }
+
+    @Transactional
+    public void changePassword(ChangePasswordRequest request) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+
+        User user = userRepository.findById(userDetails.getUser().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        if (!passwordEncoder.matches(request.getOldPassword(), user.getPassword())) {
+            throw new BadCredentialsException("Invalid old password");
+        }
+
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
     }
 
     private UserResponse mapToUserResponse(User user) {

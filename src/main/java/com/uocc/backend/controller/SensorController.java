@@ -68,7 +68,7 @@ public class SensorController {
     @Operation(summary = "Delete a sensor (Admin only)")
     public ResponseEntity<Void> deleteSensor(@PathVariable Long id) {
         sensorService.deleteSensor(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok().build();
     }
 
     @GetMapping("/{sensorId}/readings")

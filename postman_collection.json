@@ -37,13 +37,16 @@
 						{
 							"listen": "test",
 							"script": {
-								"exec": [
-									"if (pm.response.code === 201) {",
-									"    var jsonData = pm.response.json();",
-									"    pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
-									"    pm.environment.set(\"jwt_token\", jsonData.token);",
-									"}"
-								],
+							"exec": [
+								"if (pm.response.code === 201) {",
+								"    var jsonData = pm.response.json();",
+								"    var token = jsonData.data && jsonData.data.token;",
+								"    if (token) {",
+								"        pm.collectionVariables.set(\"jwt_token\", token);",
+								"        pm.environment.set(\"jwt_token\", token);",
+								"    }",
+								"}"
+							],
 								"type": "text/javascript"
 							}
 						}
@@ -76,14 +79,17 @@
 						{
 							"listen": "test",
 							"script": {
-								"exec": [
-									"if (pm.response.code === 200) {",
-									"    var jsonData = pm.response.json();",
-									"    pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
-									"    pm.environment.set(\"jwt_token\", jsonData.token);",
-									"    console.log(\"Token saved: \" + jsonData.token);",
-									"}"
-								],
+							"exec": [
+								"if (pm.response.code === 200) {",
+								"    var jsonData = pm.response.json();",
+								"    var token = jsonData.data && jsonData.data.token;",
+								"    if (token) {",
+								"        pm.collectionVariables.set(\"jwt_token\", token);",
+								"        pm.environment.set(\"jwt_token\", token);",
+								"        console.log(\"Token saved: \" + token);",
+								"    }",
+								"}"
+							],
 								"type": "text/javascript"
 							}
 						}
@@ -109,6 +115,27 @@
 							"path": ["api", "auth", "login"]
 						}
 					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"oldPassword\": \"Admin@123\",\n  \"newPassword\": \"NewAdmin@123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/change-password",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "change-password"]
+						}
+					}
 				}
 			]
 		},
@@ -120,6 +147,27 @@
 					"request": {
 						"method": "GET",
 						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "me"]
+						}
+					}
+				},
+				{
+					"name": "Update Current User Profile",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"updated@example.com\"\n}"
+						},
 						"url": {
 							"raw": "{{base_url}}/api/users/me",
 							"host": ["{{base_url}}"],
@@ -264,7 +312,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"title\": \"Transformer Explosion\",\n  \"description\": \"Explosion near substation causing power outage\",\n  \"severity\": \"critical\",\n  \"type\": \"infrastructure\",\n  \"location\": {\n    \"lat\": 18.5204,\n    \"lng\": 73.8567,\n    \"address\": \"Kothrud, Pune\"\n  },\n  \"assignedTo\": \"Electrical Department\",\n  \"tags\": [\"power\", \"urgent\", \"emergency\"]\n}"
+							"raw": "{\n  \"title\": \"Transformer Explosion\",\n  \"description\": \"Explosion near substation causing power outage\",\n  \"status\": \"active\",\n  \"severity\": \"critical\",\n  \"type\": \"infrastructure\",\n  \"location\": {\n    \"lat\": 18.5204,\n    \"lng\": 73.8567,\n    \"address\": \"Kothrud, Pune\"\n  },\n  \"assignedTo\": \"Electrical Department\",\n  \"tags\": [\"power\", \"urgent\", \"emergency\"]\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/incidents",
@@ -367,7 +415,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"name\": \"Noise-22\",\n  \"type\": \"noise\",\n  \"status\": \"online\",\n  \"location\": {\n    \"lat\": 18.55,\n    \"lng\": 73.88,\n    \"address\": \"Koregaon Park, Pune\"\n  }\n}"
+							"raw": "{\n  \"name\": \"Noise-22\",\n  \"type\": \"noise\",\n  \"status\": \"online\",\n  \"location\": {\n    \"lat\": 18.55,\n    \"lng\": 73.88,\n    \"address\": \"Koregaon Park, Pune\"\n  },\n  \"lastReading\": {\n    \"value\": 65,\n    \"unit\": \"dB\",\n    \"timestamp\": \"2025-11-08T10:30:00Z\"\n  }\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/sensors",
@@ -629,6 +677,42 @@
 							"raw": "{{base_url}}/api/analytics/incidents-by-severity",
 							"host": ["{{base_url}}"],
 							"path": ["api", "analytics", "incidents-by-severity"]
+						}
+					}
+				},
+				{
+					"name": "Get Incident Volume (Last 24h)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/analytics/incident-volume-24h",
+							"host": ["{{base_url}}"],
+							"path": ["api", "analytics", "incident-volume-24h"]
+						}
+					}
+				},
+				{
+					"name": "Get Sensor Alerts (Last 24h)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/analytics/sensor-alerts-24h",
+							"host": ["{{base_url}}"],
+							"path": ["api", "analytics", "sensor-alerts-24h"]
+						}
+					}
+				},
+				{
+					"name": "Get Response Time by Day (Last 7d)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/analytics/response-time-by-day",
+							"host": ["{{base_url}}"],
+							"path": ["api", "analytics", "response-time-by-day"]
 						}
 					}
 				}

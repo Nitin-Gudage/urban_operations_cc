@@ -13,6 +13,8 @@ public class DashboardStatsResponse {
     private long activeIncidents;
     private long onlineSensors;
     private long onlineCameras;
-    private long resolvedIncidentsToday;
-    private double averageResponseTimeMins;
+    private double systemHealthPercent;
+    private double avgResponseTimeMinutes;
+    private double resolutionRatePercent;
+    private double performanceScore;
 }

@@ -15,4 +15,6 @@ public interface SensorReadingRepository extends JpaRepository<SensorReading, Lo
     
     List<SensorReading> findBySensorIdAndTimestampBetweenOrderByTimestampDesc(
         Long sensorId, LocalDateTime from, LocalDateTime to);
+
+    List<SensorReading> findByTimestampBetween(LocalDateTime from, LocalDateTime to);
 }
